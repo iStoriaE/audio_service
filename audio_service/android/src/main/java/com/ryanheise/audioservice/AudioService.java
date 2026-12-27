@@ -727,7 +727,12 @@ public class AudioService extends MediaBrowserServiceCompat {
 
     private void updateNotification() {
         if (notificationCreated) {
-            getNotificationManager().notify(NOTIFICATION_ID, buildNotification());
+            // Only Android 8.0 (API 26) can crash when notify races with startForeground; 8.1 added the missing lock.
+            if (Build.VERSION.SDK_INT == Build.VERSION_CODES.O && playing) {
+                internalStartForeground();
+            } else {
+                getNotificationManager().notify(NOTIFICATION_ID, buildNotification());
+            }
         }
     }
 
