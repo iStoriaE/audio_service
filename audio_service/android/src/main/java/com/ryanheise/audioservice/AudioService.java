@@ -585,6 +585,8 @@ public class AudioService extends MediaBrowserServiceCompat {
 
         if (!wasPlaying && playing) {
             enterPlayingState();
+            // enterPlayingState has just posted this state's notification.
+            notificationChanged = false;
         } else if (wasPlaying && !playing) {
             exitPlayingState();
         }
